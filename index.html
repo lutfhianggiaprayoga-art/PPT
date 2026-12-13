@@ -1,0 +1,1125 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> | Lutfhi Anggia Prayoga</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --gold: #d6b46a;
+    --gold-light: #f4dfa7;
+    --black: #090909;
+    --gray: #aaa;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    cursor: none;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--black);
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* KURSOR */
+.cursor-dot {
+    width: 7px;
+    height: 7px;
+    background: var(--gold-light);
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+}
+
+.cursor-outline {
+    width: 35px;
+    height: 35px;
+    border: 1px solid var(--gold);
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: width .2s, height .2s;
+}
+
+/* PROGRESS BAR */
+.progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    background: var(--gold);
+    width: 0%;
+    z-index: 1001;
+}
+
+/* NAVBAR */
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+    background: rgba(0,0,0,.85);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(214,180,106,.15);
+}
+
+.logo {
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.nav-links {
+    display: flex;
+    gap: 22px;
+}
+
+.nav-links a {
+    font-size: 11px;
+    color: #ddd;
+    transition: .3s;
+    white-space: nowrap;
+}
+
+.nav-links a:hover {
+    color: var(--gold);
+}
+
+/* BERANDA */
+.hero {
+    min-height: 100vh;
+    min-height: 100svh;
+    height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 110px 9% 50px;
+    background:
+        linear-gradient(90deg, rgba(0,0,0,.94), rgba(0,0,0,.65), rgba(0,0,0,.35)),
+        linear-gradient(0deg, rgba(0,0,0,.65), transparent),
+        url('background.jpeg') center/cover no-repeat;
+}
+
+.hero-content {
+    max-width: 750px;
+    width: 100%;
+}
+
+.hero-label {
+    color: var(--gold);
+    letter-spacing: 5px;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 6vw, 75px);
+    line-height: 1.15;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: var(--gold);
+}
+
+.hero p {
+    color: #ccc;
+    max-width: 600px;
+    line-height: 1.9;
+    font-size: 14px;
+}
+
+/* RUNNING TEXT - DIPERBAIKI */
+.running-text {
+    display: block;
+    width: 100%;
+    max-width: 680px;
+    overflow: hidden;
+    white-space: nowrap;
+    margin: 28px 0;
+    padding: 14px 0;
+    border-top: 1px solid rgba(214,180,106,.4);
+    border-bottom: 1px solid rgba(214,180,106,.4);
+    position: relative;
+}
+
+.running-track {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+    animation: marquee 18s linear infinite;
+}
+
+.running-group {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+}
+
+.running-group span {
+    color: var(--gold-light);
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: 500;
+    white-space: nowrap;
+    padding-right: 35px;
+}
+
+@keyframes marquee {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+.running-text:hover .running-track {
+    animation-play-state: paused;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 13px 27px;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-size: 12px;
+    transition: .3s;
+    display: inline-block;
+}
+
+.btn.gold {
+    background: var(--gold);
+    color: #111;
+}
+
+.btn:hover {
+    background: var(--gold-light);
+    color: #111;
+    transform: translateY(-4px);
+}
+
+/* SECTION */
+section {
+    padding: 100px 9%;
+}
+
+.section-label {
+    color: var(--gold);
+    letter-spacing: 4px;
+    font-size: 11px;
+    margin-bottom: 12px;
+}
+
+.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 4vw, 45px);
+    margin-bottom: 18px;
+}
+
+.section-title span {
+    color: var(--gold);
+}
+
+.section-desc {
+    color: var(--gray);
+    font-size: 13px;
+    line-height: 1.9;
+    max-width: 650px;
+    margin-bottom: 45px;
+}
+
+/* TENTANG SAYA */
+.about {
+    background: #101010;
+}
+
+.about-container {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 65px;
+    align-items: center;
+}
+
+.about-photo {
+    padding: 12px;
+    border: 1px solid var(--gold);
+    max-width: 390px;
+}
+
+.about-photo img {
+    width: 100%;
+    height: 480px;
+    object-fit: cover;
+    display: block;
+}
+
+.about-text p {
+    color: #bbb;
+    font-size: 13px;
+    line-height: 2;
+    margin-bottom: 18px;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.info-item {
+    padding: 15px;
+    background: #191919;
+    border-left: 2px solid var(--gold);
+}
+
+.info-item small {
+    color: var(--gold);
+    font-size: 10px;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.info-item strong {
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* KEAHLIAN */
+.skills {
+    background: #090909;
+}
+
+.skill-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.skill-card {
+    background: #151515;
+    padding: 28px;
+    border: 1px solid #252525;
+    transition: .3s;
+}
+
+.skill-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-7px);
+}
+
+.skill-card h3 {
+    color: var(--gold);
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.skill-card p {
+    color: #aaa;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* PROYEK WEBSITE */
+.projects {
+    background: #101010;
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+}
+
+.project-card {
+    background: #171717;
+    border: 1px solid #292929;
+    overflow: hidden;
+    transition: .35s;
+}
+
+.project-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-7px);
+}
+
+.project-image {
+    width: 100%;
+    height: 260px;
+    overflow: hidden;
+    background: #222;
+}
+
+.project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    transition: .5s;
+    display: block;
+}
+
+.project-card:hover .project-image img {
+    transform: scale(1.05);
+}
+
+.project-info {
+    padding: 23px;
+}
+
+.project-number {
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 8px;
+}
+
+.project-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.project-info p {
+    font-size: 12px;
+    color: #aaa;
+    line-height: 1.8;
+}
+
+/* SERTIFIKAT */
+.certificates {
+    background: #090909;
+}
+
+.certificate-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.certificate-card {
+    padding: 15px;
+    background: #171717;
+    border: 1px solid #292929;
+    transition: .3s;
+}
+
+.certificate-card:hover {
+    border-color: var(--gold);
+}
+
+.certificate-card img {
+    width: 100%;
+    height: 300px;
+    object-fit: contain;
+    background: #fff;
+    display: block;
+}
+
+.certificate-card h3 {
+    color: var(--gold);
+    font-size: 14px;
+    margin-top: 15px;
+}
+
+/* PRESTASI */
+.achievements {
+    background: #101010;
+}
+
+.achievement-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.achievement-card {
+    padding: 15px;
+    background: #181818;
+    border: 1px solid #292929;
+    transition: .3s;
+}
+
+.achievement-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-5px);
+}
+
+.achievement-card img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    height: auto;
+    object-fit: contain;
+    background: #fff;
+    display: block;
+}
+
+.achievement-card h3 {
+    color: var(--gold);
+    font-size: 15px;
+    margin-top: 15px;
+}
+/* PENDIDIKAN */
+.education {
+    background: #090909;
+}
+
+.education-box {
+    border-left: 2px solid var(--gold);
+    padding: 10px 0 10px 30px;
+}
+
+.education-box h3 {
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.education-box p {
+    color: #aaa;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+/* PENUTUP */
+.closing {
+    text-align: center;
+    background:
+        linear-gradient(rgba(0,0,0,.88), rgba(0,0,0,.95)),
+        url('background.jpeg') center/cover fixed;
+    padding: 120px 9%;
+}
+
+.closing h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 5vw, 52px);
+    margin-bottom: 20px;
+}
+
+.closing h2 span {
+    color: var(--gold);
+}
+
+.closing p {
+    color: #aaa;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+/* FOOTER */
+footer {
+    padding: 25px;
+    text-align: center;
+    background: #050505;
+    color: #777;
+    font-size: 11px;
+    border-top: 1px solid #222;
+}
+
+/* ANIMASI SCROLL */
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: .8s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* RESPONSIVE */
+@media(max-width: 1000px) {
+    nav {
+        padding: 16px 5%;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-links a {
+        font-size: 10px;
+    }
+
+    .about-container {
+        grid-template-columns: 1fr;
+    }
+
+    .about-photo {
+        max-width: 350px;
+    }
+
+    .skill-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 600px) {
+    * {
+        cursor: auto;
+    }
+
+    .cursor-dot,
+    .cursor-outline {
+        display: none;
+    }
+
+    nav {
+        padding: 13px 5%;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .nav-links {
+        width: 100%;
+        overflow-x: auto;
+        padding-bottom: 5px;
+        justify-content: flex-start;
+    }
+
+    .nav-links a {
+        white-space: nowrap;
+        font-size: 10px;
+    }
+
+    .hero {
+        min-height: 100svh;
+        height: 100svh;
+        padding: 130px 7% 45px;
+    }
+
+    .hero-label {
+        font-size: 10px;
+        letter-spacing: 3px;
+    }
+
+    .hero p {
+        font-size: 12px;
+    }
+
+    .running-text {
+        margin: 22px 0;
+    }
+
+    .running-group span {
+        font-size: 10px;
+    }
+
+    section {
+        padding: 75px 7%;
+    }
+
+    .skill-grid,
+    .project-grid,
+    .certificate-grid,
+    .achievement-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-photo img {
+        height: 400px;
+    }
+
+    .project-image {
+        height: 220px;
+    }
+
+    .certificate-card img,
+    .achievement-card img {
+        height: 230px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .running-track {
+        animation-duration: 40s;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="progress" id="progress"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-outline" id="cursorOutline"></div>
+
+<!-- NAVBAR -->
+<nav>
+    <div class="logo">L.</div>
+
+    <div class="nav-links">
+        <a href="#beranda">Beranda</a>
+        <a href="#tentang">Tentang</a>
+        <a href="#keahlian">Keahlian</a>
+        <a href="#proyek">Proyek</a>
+        <a href="#sertifikat">Sertifikat</a>
+        <a href="#prestasi">Prestasi</a>
+        <a href="#pendidikan">Pendidikan</a>
+    </div>
+</nav>
+
+<!-- BERANDA -->
+<header class="hero" id="beranda">
+
+    <div class="hero-content">
+
+        <div class="hero-label">
+            SELAMAT DATANG DI PPT X PORTOFOLIO SAYA
+        </div>
+
+        <h1>
+            Halo, Saya<br>
+            <span>Lutfhi Anggia Prayoga</span>
+        </h1>
+
+        <p>
+            Lulusan S1 Teknik Komputer yang memiliki ketertarikan
+            di bidang teknologi informasi, pengembangan website,
+            serta dukungan dan pemeliharaan sistem komputer.
+        </p>
+
+        <!-- RUNNING TEXT -->
+        <div class="running-text">
+            <div class="running-track">
+
+                <div class="running-group">
+                    <span>
+                        TEKNOLOGI INFORMASI ✦ PENGEMBANGAN WEBSITE ✦
+                        JARINGAN KOMPUTER ✦ IT SUPPORT ✦
+                    </span>
+                </div>
+
+                <div class="running-group" aria-hidden="true">
+                    <span>
+                        TEKNOLOGI INFORMASI ✦ PENGEMBANGAN WEBSITE ✦
+                        JARINGAN KOMPUTER ✦ IT SUPPORT ✦
+                    </span>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="hero-buttons">
+            <a href="#tentang" class="btn gold">Kenali Saya</a>
+            <a href="#proyek" class="btn">Lihat Proyek</a>
+        </div>
+
+    </div>
+
+</header>
+
+<!-- TENTANG SAYA -->
+<section class="about" id="tentang">
+
+    <div class="about-container">
+
+        <div class="about-photo reveal">
+            <img src="portrait.jpeg" alt="Foto Profil">
+        </div>
+
+        <div class="about-text reveal">
+
+            <div class="section-label">TENTANG SAYA</div>
+
+            <h2 class="section-title">
+                Mengenal <span>Lebih Dekat</span>
+            </h2>
+
+            <p>
+                Saya merupakan lulusan S1 Teknik Komputer dari
+                Universitas Teknokrat Indonesia. Saya memiliki
+                ketertarikan terhadap perkembangan teknologi,
+                khususnya pada bidang teknologi informasi dan
+                pengembangan sistem berbasis website.
+            </p>
+
+            <p>
+                Saya senang mempelajari hal baru, mencoba berbagai
+                teknologi, serta mengembangkan kemampuan melalui
+                pengalaman dan proyek yang saya kerjakan.
+            </p>
+
+            <div class="info-grid">
+                <div class="info-item">
+                    <small>PENDIDIKAN</small>
+                    <strong>S1 Teknik Komputer</strong>
+                </div>
+
+                <div class="info-item">
+                    <small>UNIVERSITAS</small>
+                    <strong>Universitas Teknokrat Indonesia</strong>
+                </div>
+
+                <div class="info-item">
+                    <small>BIDANG MINAT</small>
+                    <strong>Teknologi Informasi</strong>
+                </div>
+
+                <div class="info-item">
+                    <small>KEAHLIAN</small>
+                    <strong>IT Support & Website</strong>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- KEAHLIAN -->
+<section class="skills" id="keahlian">
+
+    <div class="reveal">
+        <div class="section-label">KEMAMPUAN</div>
+        <h2 class="section-title">Keahlian <span>Saya</span></h2>
+        <p class="section-desc">
+            Beberapa bidang yang saya pelajari dan kembangkan
+            selama menempuh pendidikan maupun melalui proyek pribadi.
+        </p>
+    </div>
+
+    <div class="skill-grid">
+
+        <div class="skill-card reveal">
+            <h3>IT Support</h3>
+            <p>
+                Memahami dasar instalasi, konfigurasi, pemeliharaan
+                perangkat komputer, serta penanganan masalah teknis.
+            </p>
+        </div>
+
+        <div class="skill-card reveal">
+            <h3>Jaringan Komputer</h3>
+            <p>
+                Memahami dasar jaringan komputer, konfigurasi LAN,
+                pengkabelan, dan konektivitas perangkat.
+            </p>
+        </div>
+
+        <div class="skill-card reveal">
+            <h3>Pengembangan Website</h3>
+            <p>
+                Memiliki pengalaman membuat website menggunakan
+                HTML, CSS, JavaScript, PHP, dan MySQL.
+            </p>
+        </div>
+
+        <div class="skill-card reveal">
+            <h3>Database</h3>
+            <p>
+                Memahami pengelolaan database menggunakan MySQL
+                serta pengoperasian phpMyAdmin.
+            </p>
+        </div>
+
+        <div class="skill-card reveal">
+            <h3>Microsoft Office</h3>
+            <p>
+                Memahami penggunaan aplikasi perkantoran untuk
+                pengolahan dokumen, data, dan laporan.
+            </p>
+        </div>
+
+        <div class="skill-card reveal">
+            <h3>Pemecahan Masalah</h3>
+            <p>
+                Terbiasa mempelajari kendala teknis dan mencari
+                solusi secara sistematis.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- PROYEK WEBSITE -->
+<section class="projects" id="proyek">
+
+    <div class="reveal">
+        <div class="section-label">HASIL KARYA</div>
+        <h2 class="section-title">Proyek <span>Website</span></h2>
+        <p class="section-desc">
+            Berikut merupakan empat proyek website yang pernah
+            saya buat dan kembangkan sebagai bentuk penerapan
+            kemampuan di bidang teknologi informasi.
+        </p>
+    </div>
+
+    <div class="project-grid">
+
+        <div class="project-card reveal">
+            <div class="project-image">
+                <img src="web1.png" alt="Website Pertama">
+            </div>
+            <div class="project-info">
+                <div class="project-number">PROYEK 01</div>
+                <h3>Website Absensi Barcode</h3>
+                <p>
+                    Sistem absensi berbasis QR Code untuk membantu
+                    proses pencatatan kehadiran siswa secara digital.
+                </p>
+            </div>
+        </div>
+
+        <div class="project-card reveal">
+            <div class="project-image">
+                <img src="web2.png" alt="Website Kedua">
+            </div>
+            <div class="project-info">
+                <div class="project-number">PROYEK 02</div>
+                <h3>Website Toko Online</h3>
+                <p>
+                    Website penjualan online dengan tampilan produk
+                    dan fitur pendukung aktivitas transaksi.
+                </p>
+            </div>
+        </div>
+
+        <div class="project-card reveal">
+            <div class="project-image">
+                <img src="web3.png" alt="Website Ketiga">
+            </div>
+            <div class="project-info">
+                <div class="project-number">PROYEK 03</div>
+                <h3>Website Kartu Peserta</h3>
+                <p>
+                    Website Kartu Peserta Memudahkan Membuat kartu ujian 
+                </p>
+            </div>
+        </div>
+
+        <div class="project-card reveal">
+            <div class="project-image">
+                <img src="web4.png" alt="Website Keempat">
+            </div>
+            <div class="project-info">
+                <div class="project-number">PROYEK 04</div>
+                <h3>Website keuangan</h3>
+                <p>
+                    Website keuangan pribadi membantu mencatat pemasukan dan pengeluaran pribadi.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- SERTIFIKAT -->
+<section class="certificates" id="sertifikat">
+
+    <div class="reveal">
+        <div class="section-label">PENGEMBANGAN DIRI</div>
+        <h2 class="section-title">
+            Sertifikat <span>Kompetensi</span>
+        </h2>
+        <p class="section-desc">
+            Sertifikat sebagai bukti keikutsertaan dan
+            pengembangan kemampuan saya.
+        </p>
+    </div>
+
+    <div class="certificate-grid">
+
+        <div class="certificate-card reveal">
+            <img src="sertifikat1.jpg" alt="Sertifikat Pertama">
+            <h3>Sertifikat Jaringan Komputer Dan Troubleshooting</h3>
+        </div>
+
+        <div class="certificate-card reveal">
+            <img src="sertifikat2.jpg" alt="Sertifikat Kedua">
+            <h3>Sertifikat PLC</h3>
+        </div>
+
+    </div>
+</section>
+
+<!-- PRESTASI -->
+<section class="achievements" id="prestasi">
+
+    <div class="reveal">
+        <div class="section-label">PENCAPAIAN</div>
+        <h2 class="section-title">
+            Prestasi & <span>Penghargaan</span>
+        </h2>
+        <p class="section-desc">
+            Dokumentasi penghargaan yang pernah saya peroleh
+            dalam bidang Robotik dan Otomasi Sistem.
+        </p>
+    </div>
+
+    <div class="achievement-grid">
+
+        <div class="achievement-card reveal">
+            <img src="juara1.jpeg" alt="Penghargaan Robotik">
+            <h3>Prestasi Bidang Robotik</h3>
+        </div>
+
+        <div class="achievement-card reveal">
+            <img src="juara2.jpg" alt="Penghargaan Otomasi Sistem">
+            <h3>Prestasi Bidang Otomasi Sistem</h3>
+        </div>
+
+    </div>
+</section>
+
+<!-- PENDIDIKAN -->
+<section class="education" id="pendidikan">
+
+    <div class="reveal">
+        <div class="section-label">RIWAYAT AKADEMIK</div>
+        <h2 class="section-title">
+            Pendidikan <span>Saya</span>
+        </h2>
+        <p class="section-desc">
+            Latar belakang pendidikan yang menjadi dasar
+            perjalanan saya dalam bidang teknologi.
+        </p>
+    </div>
+
+    <div class="education-box reveal">
+        <h3>Universitas Teknokrat Indonesia</h3>
+        <p>S1 Teknik Komputer</p>
+        <p>
+            Mempelajari dasar-dasar teknologi komputer,
+            jaringan, pemrograman, sistem informasi,
+            dan pengembangan teknologi.
+        </p>
+    </div>
+</section>
+
+<!-- PENUTUP -->
+<section class="closing">
+    <div class="reveal">
+        <div class="section-label">TERIMA KASIH</div>
+        <h2>
+            Terus Belajar,<br>
+            Terus <span>Berkembang.</span>
+        </h2>
+        <p>
+            Saya percaya bahwa setiap pengalaman merupakan
+            kesempatan untuk belajar dan berkembang.
+            Saya siap menghadapi tantangan baru serta
+            memberikan kontribusi terbaik.
+        </p>
+    </div>
+</section>
+
+<footer>
+    © 2026 Lutfhi Anggia Prayoga. Dibuat dengan penuh semangat.
+</footer>
+
+<script>
+// KURSOR MENGIKUTI MOUSE
+const dot = document.getElementById("cursorDot");
+const outline = document.getElementById("cursorOutline");
+
+let mouseX = 0;
+let mouseY = 0;
+let outlineX = 0;
+let outlineY = 0;
+
+document.addEventListener("mousemove", function(e) {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+
+    dot.style.left = mouseX + "px";
+    dot.style.top = mouseY + "px";
+});
+
+function animateCursor() {
+    outlineX += (mouseX - outlineX) * 0.15;
+    outlineY += (mouseY - outlineY) * 0.15;
+
+    outline.style.left = outlineX + "px";
+    outline.style.top = outlineY + "px";
+
+    requestAnimationFrame(animateCursor);
+}
+
+animateCursor();
+
+// EFEK KURSOR SAAT MENGARAH KE OBJEK
+document.querySelectorAll("a, .project-card, .skill-card").forEach(item => {
+    item.addEventListener("mouseenter", () => {
+        outline.style.width = "55px";
+        outline.style.height = "55px";
+    });
+
+    item.addEventListener("mouseleave", () => {
+        outline.style.width = "35px";
+        outline.style.height = "35px";
+    });
+});
+
+// ANIMASI MUNCUL SAAT SCROLL
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("active");
+        }
+    });
+}, {
+    threshold: 0.12
+});
+
+document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+});
+
+// PROGRESS BAR
+window.addEventListener("scroll", function() {
+    const scrollTop = document.documentElement.scrollTop;
+    const scrollHeight = document.documentElement.scrollHeight -
+                         document.documentElement.clientHeight;
+
+    const progress = scrollHeight > 0
+        ? (scrollTop / scrollHeight) * 100
+        : 0;
+
+    document.getElementById("progress").style.width = progress + "%";
+});
+</script>
+
+</body>
+</html>
